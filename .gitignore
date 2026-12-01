@@ -1,0 +1,21 @@
+# Maven build output
+target/
+
+# Derby database created at run time
+data/
+
+# Derby log when the database is started outside the project folder
+derby.log
+
+# Compiled classes and IDE files
+*.class
+*.iml
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Operating system files
+.DS_Store
+Thumbs.db
