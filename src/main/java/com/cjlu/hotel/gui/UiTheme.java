@@ -98,6 +98,11 @@ public final class UiTheme {
         UIManager.put("Table.selectionForeground", TEXT);
         UIManager.put("ComboBox.selectionBackground", new Color(0xDCE9F6));
         UIManager.put("ComboBox.selectionForeground", TEXT);
+        // Keep Swing dialog buttons in English so Segoe UI never renders tofu boxes on non-English OS
+        UIManager.put("OptionPane.okButtonText", "OK");
+        UIManager.put("OptionPane.cancelButtonText", "Cancel");
+        UIManager.put("OptionPane.yesButtonText", "Yes");
+        UIManager.put("OptionPane.noButtonText", "No");
     }
 
     // ------------------------------------------------------------------ typography
