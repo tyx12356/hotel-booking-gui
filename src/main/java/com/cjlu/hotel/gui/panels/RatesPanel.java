@@ -22,6 +22,7 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -137,14 +138,16 @@ public final class RatesPanel extends AppPanel {
 
         List<Room> rooms = context.rooms().all();
         Map<RoomClass, Integer> counts = context.rooms().inventory();
-        table.setModel(new TableModel<>(
+        TableModel<RoomClass> rateModel = new TableModel<>(
                 TableModel.column("Class", String.class, RoomClass::getDisplayName),
                 TableModel.column("Rooms", Integer.class,
                         roomClass -> counts.getOrDefault(roomClass, 0)),
                 TableModel.column("Nightly rate", String.class,
                         roomClass -> Money.format(rateOf(rooms, roomClass))),
                 TableModel.column("Sample " + NIGHTS_IN_SAMPLE + "-night quote", String.class,
-                        roomClass -> quoteOf(rooms, roomClass))));
+                        roomClass -> quoteOf(rooms, roomClass)));
+        rateModel.setRows(Arrays.asList(RoomClass.values()));
+        table.setModel(rateModel);
         UiTheme.setColumnWidths(table, 180, 100, 160, 200);
         nav.status("Maximum permitted surcharge: "
                 + String.format("%.0f%%", SeasonalSurchargePricing.MAX_SURCHARGE_PERCENT));
